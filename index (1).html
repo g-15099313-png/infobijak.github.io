@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="ms" data-exported="true"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+        window.__firebase_config = firebaseConfig;
+        window.__initial_auth_token = initialAuthToken;
+        window.__app_id = appId;
+            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6ImU1MzJlZTE3NDhmMzVlYzA5NDhjNzI4ODgzMWYwYjZmZTU3OThhZWIiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxNzUxNjc3MDg1ODk3MDY0Nzc5NiIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjXzdjMTdlNmZiMGY5N2FlYzJfMjJjMGU3ZTFfd2Vic2l0ZV9hZHNlbnNlLmh0bWwtdW5kZWZpbmVkIn0sImV4cCI6MTc5NzIyODQ1MSwiaWF0IjoxNzk3MjI0ODUxLCJhbGciOiJSUzI1NiJ9.Q64GHDb1-XM8KTDwER2TTc2j8oTnDny0gxU_as_j92U_tJ0DaBVZD9YpXMMX-ZOVBLbKfawECTqQoUwbN0T8sgs0crZBYJaGDHD6etZu89n11YTIa4jJve2-05mmMAgKLW1CuDt4V8Z_qqqnxxTrtHw5XJg_cgeC1iM7EknXbjNHOslW9UDy30E2r4ij7TNoexOOID_YgPDy-9C3VQOGrk3Xw_ry_fq1WtXFzr437lDXprSmU9PueyJsi1v2c1Kko6jUgmJKjS5Qs3v_Wl4QoXr9iaGeOJTMt1JHD1UGeZW34_9jQjeDNfvH3z7Ndd2nc5Y7cDKw-V5vQsLdkf9agg","c_7c17e6fb0f97aec2_22c0e7e1_website_adsense.html-undefined")</script><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const SCROLL_KEYS = new Set([
+    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
+    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
+  ]);
+  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+
+  function isTextEntryTarget(target) {
+    if (!target) return false;
+    const tagName = target.tagName;
+    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
+        tagName === 'SELECT' || target.isContentEditable === true;
+  }
+
+  // An element absorbs the key only if it both overflows on the axis being
+  // scrolled and is configured to scroll on that axis. The cheap dimension
+  // test runs first because getComputedStyle forces a style recalc, and this
+  // runs on every keypress. Each axis is read from its own longhand: the
+  // 'overflow' shorthand serializes as two values when the axes differ, which
+  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
+  function canScroll(node, horizontal) {
+    const overflows = horizontal ? node.scrollWidth > node.clientWidth
+                                 : node.scrollHeight > node.clientHeight;
+    if (!overflows) return false;
+    const style = window.getComputedStyle(node);
+    const overflow = horizontal ? style.overflowX : style.overflowY;
+    return overflow === 'auto' || overflow === 'scroll';
+  }
+
+  // Walks up from the event target so nested scrollers keep their behavior.
+  // <body> is included because pages that pin the root height make it the
+  // scroll container.
+  function hasScrollableAncestor(target, horizontal) {
+    let node = target;
+    while (node && node !== document.documentElement) {
+      if (canScroll(node, horizontal)) return true;
+      node = node.parentElement;
+    }
+    return false;
+  }
+
+  function rootCanScroll(horizontal) {
+    const scroller = document.scrollingElement || document.documentElement;
+    if (!scroller) return false;
+    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
+    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
+                      : scroller.scrollHeight > window.innerHeight + 1;
+  }
+
+  window.addEventListener('keydown', function(event) {
+    if (!SCROLL_KEYS.has(event.key)) return;
+    if (event.defaultPrevented) return;
+    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
+    // reserved for shortcuts, so none of them are scroll intent.
+    if (event.altKey || event.metaKey || event.ctrlKey) return;
+
+    const target = event.target;
+    if (isTextEntryTarget(target)) return;
+
+    // Anything that can still absorb the scroll gets to keep it.
+    const horizontal = HORIZONTAL_KEYS.has(event.key);
+    if (rootCanScroll(horizontal)) return;
+    if (hasScrollableAncestor(target, horizontal)) return;
+
+    event.preventDefault();
+  }, {capture: true, passive: false});
+})();</script><script data-bard-client-injected="true">(function() {
+  // Ensure this script is executed only once
+  if (window.firebaseAuthBridgeScriptLoaded) {
+    return;
+  }
+  window.firebaseAuthBridgeScriptLoaded = true;
+
+  let nextTokenPromiseId = 0;
+
+  // Stores { resolve, reject } for ongoing token requests
+  const pendingTokenPromises = {};
+
+  // Listen for messages from the Host Application
+  window.addEventListener('message', function(event) {
+
+    const messageData = event.data;
+
+  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
+      const { success, token, error, promiseId } = messageData ?? {};
+      if (pendingTokenPromises[promiseId]) {
+        if (success) {
+          pendingTokenPromises[promiseId].resolve(token);
+        } else {
+          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
+        }
+        delete pendingTokenPromises[promiseId];
+      }
+    }
+  });
+
+  // Expose a function for the Generated App to request a new Firebase token
+  window.requestNewFirebaseToken = function() {
+    const currentPromiseId = nextTokenPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingTokenPromises[currentPromiseId] = { resolve, reject };
+    });
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({
+        type: 'REQUEST_NEW_FIREBASE_TOKEN',
+        promiseId: currentPromiseId
+      }, '*');
+    } else {
+      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
+      delete pendingTokenPromises[currentPromiseId];
+    }
+    return promise;
+  };
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InfoBijak.my — Portal Ilmu, Teknologi &amp; Kewangan</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" crossorigin="anonymous"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .ad-placeholder {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(148, 163, 184, 0.08),
+        rgba(148, 163, 184, 0.08) 10px,
+        rgba(148, 163, 184, 0.14) 10px,
+        rgba(148, 163, 184, 0.14) 20px
+      );
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-3{left:0.75rem}.right-5{right:1.25rem}.top-0{top:0px}.top-1\/2{top:50%}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-6{margin-top:1.5rem;margin-bottom:1.5rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:0.25rem}.mt-auto{margin-top:auto}.mt-0\.5{margin-top:0.125rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-32{height:8rem}.h-6{height:1.5rem}.max-h-\[90vh\]{max-height:90vh}.min-h-\[100px\]{min-height:100px}.min-h-\[230px\]{min-height:230px}.min-h-\[76px\]{min-height:76px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-6{width:1.5rem}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-6xl{max-width:72rem}.max-w-none{max-width:none}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-3{gap:0.75rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-white\/20{background-color:rgb(255 255 255 / 0.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-amber-500{--tw-gradient-from:#f59e0b var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cyan-600{--tw-gradient-from:#0891b2 var(--tw-gradient-from-position);--tw-gradient-to:rgb(8 145 178 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-600{--tw-gradient-from:#059669 var(--tw-gradient-from-position);--tw-gradient-to:rgb(5 150 105 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-orange-500{--tw-gradient-from:#f97316 var(--tw-gradient-from-position);--tw-gradient-to:rgb(249 115 22 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-purple-600{--tw-gradient-from:#9333ea var(--tw-gradient-from-position);--tw-gradient-to:rgb(147 51 234 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-rose-500{--tw-gradient-from:#f43f5e var(--tw-gradient-from-position);--tw-gradient-to:rgb(244 63 94 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-sky-600{--tw-gradient-from:#0284c7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 132 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-700{--tw-gradient-from:#334155 var(--tw-gradient-from-position);--tw-gradient-to:rgb(51 65 85 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-teal-600{--tw-gradient-from:#0d9488 var(--tw-gradient-from-position);--tw-gradient-to:rgb(13 148 136 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-violet-600{--tw-gradient-from:#7c3aed var(--tw-gradient-from-position);--tw-gradient-to:rgb(124 58 237 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-indigo-700{--tw-gradient-to:#4338ca var(--tw-gradient-to-position)}.to-slate-800{--tw-gradient-to:#1e293b var(--tw-gradient-to-position)}.to-blue-700{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.to-blue-800{--tw-gradient-to:#1e40af var(--tw-gradient-to-position)}.to-emerald-700{--tw-gradient-to:#047857 var(--tw-gradient-to-position)}.to-fuchsia-700{--tw-gradient-to:#a21caf var(--tw-gradient-to-position)}.to-indigo-600{--tw-gradient-to:#4f46e5 var(--tw-gradient-to-position)}.to-orange-600{--tw-gradient-to:#ea580c var(--tw-gradient-to-position)}.to-pink-600{--tw-gradient-to:#db2777 var(--tw-gradient-to-position)}.to-purple-700{--tw-gradient-to:#7e22ce var(--tw-gradient-to-position)}.to-rose-600{--tw-gradient-to:#e11d48 var(--tw-gradient-to-position)}.to-slate-900{--tw-gradient-to:#0f172a var(--tw-gradient-to-position)}.to-teal-700{--tw-gradient-to:#0f766e var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.pb-6{padding-bottom:1.5rem}.pl-9{padding-left:2.25rem}.pr-4{padding-right:1rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-blue-950{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/80{color:rgb(255 255 255 / 0.8)}.text-white\/85{color:rgb(255 255 255 / 0.85)}.text-white\/90{color:rgb(255 255 255 / 0.9)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-600:hover{--tw-bg-opacity:1;background-color:rgb(71 85 105 / var(--tw-bg-opacity, 1))}.hover\:text-blue-700:hover{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-lg:hover{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.group:hover .group-hover\:bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.group:hover .group-hover\:text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:h-60{height:15rem}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:p-10{padding:2.5rem}.sm\:p-8{padding:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-72{width:18rem}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}</style><!-- Google AdSense Global Code --><script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9257053543240922" crossorigin="anonymous"></script>
+<!-- saya -->
+<ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px" data-ad-client="ca-pub-9257053543240922" data-ad-slot="5416230083"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script></head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  
+
+  <!-- Main Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <button type="button" data-nav="home" class="nav-trigger flex items-center gap-2.5 text-left cursor-pointer">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          IB
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900 block leading-none">InfoBijak<span class="text-blue-600">.my</span></span>
+          <span class="text-[11px] text-slate-500 font-medium">Ilmu • Teknologi • Kewangan</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button type="button" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50 cursor-pointer">Utama</button>
+        <button type="button" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">Tentang Kami</button>
+        <button type="button" data-nav="privacy" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">Dasar Privasi</button>
+        <button type="button" data-nav="disclaimer" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">Penafian</button>
+        <button type="button" data-nav="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">Hubungi Kami</button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="btn-mobile-menu" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" aria-label="Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="menu" class="lucide lucide-menu w-5 h-5"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1">
+      <button type="button" data-nav="home" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">Utama</button>
+      <button type="button" data-nav="about" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Tentang Kami</button>
+      <button type="button" data-nav="privacy" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Dasar Privasi</button>
+      <button type="button" data-nav="disclaimer" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Penafian</button>
+      <button type="button" data-nav="contact" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Hubungi Kami</button>
+    </div>
+  </header>
+
+  <!-- AdSense Slot 1: Header Leaderboard Banner (728x90) -->
+  <div class="max-w-6xl w-full mx-auto px-4 pt-5">
+    
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="page-view">
+      <!-- Search & Category Filter Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div id="category-filters" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-cat="Semua" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm cursor-pointer transition">Semua</button>
+          <button type="button" data-cat="Teknologi &amp; AI" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">Teknologi &amp; AI</button>
+          <button type="button" data-cat="Kewangan" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">Kewangan</button>
+          <button type="button" data-cat="Pendidikan" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">Pendidikan</button>
+          <button type="button" data-cat="Produktiviti" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">Produktiviti</button>
+        </div>
+        <div class="relative w-full md:w-72">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" class="lucide lucide-search w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <input id="search-input" type="text" placeholder="Cari artikel atau topik..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+        </div>
+      </div>
+
+      <!-- Grid: Main Articles + Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Left 2 Columns: Featured + Articles Grid -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Featured Hero Article -->
+          <div id="featured-container">
+          <div data-article="panduan-adsense-malaysia" class="article-card group cursor-pointer rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white p-6 sm:p-8 shadow-md hover:shadow-lg transition">
+            <div class="flex items-center gap-2 text-xs font-semibold text-white/85 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">Pilihan Editor</span>
+              <span>•</span>
+              <span>Kewangan</span>
+              <span>•</span>
+              <span>6 minit bacaan</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-3 group-hover:underline">Panduan Lengkap Lulus Google AdSense Untuk Laman Web Baharu 2026</h1>
+            <p class="text-sm text-white/90 leading-relaxed mb-5 max-w-2xl">Ketahui syarat wajib, struktur halaman penting seperti Dasar Privasi, dan strategi kandungan asli supaya permohonan Google AdSense anda diluluskan dengan cepat.</p>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white text-slate-900 px-4 py-2 rounded-lg">
+              Baca Artikel Penuh →
+            </span>
+          </div>
+        </div>
+
+          <!-- Article List -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-bold text-slate-900">Artikel Terkini</h2>
+              <span id="article-count" class="text-xs text-slate-500 font-medium">12 artikel</span>
+            </div>
+            <div id="articles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <article data-article="ai-produktiviti-harian" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-emerald-600 to-teal-700 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Teknologi &amp; AI</span>
+              <span class="text-[11px] text-white/80">12 Disember 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">5 Cara Praktikal Menggunakan AI Untuk Meningkatkan Produktiviti Kerja</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Bagaimana alat kecerdasan buatan membantu guru, usahawan, dan pekerja pejabat menjimatkan masa sehingga 5 jam seminggu.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>5 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="simpanan-kecemasan" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-amber-500 to-orange-600 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Kewangan</span>
+              <span class="text-[11px] text-white/80">10 Disember 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Strategi Membina Tabung Kecemasan 6 Bulan Gaji Secara Konsisten</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Mulakan dengan langkah kecil melalui kaedah potongan automatik setiap awal bulan tanpa membebankan perbelanjaan harian.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>4 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="pembelajaran-digital-sekolah" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-violet-600 to-purple-700 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Pendidikan</span>
+              <span class="text-[11px] text-white/80">8 Disember 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Transformasi Bilik Darjah Digital: Alat Percuma Untuk Pendidik</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Senarai aplikasi percuma yang memudahkan pengurusan tugasan murid, kuiz interaktif, dan komunikasi bersama ibu bapa.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>5 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="teknik-pomodoro-fokus" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-rose-500 to-pink-600 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Produktiviti</span>
+              <span class="text-[11px] text-white/80">5 Disember 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Teknik Pomodoro: Rahsia Kekal Fokus Tanpa Cepat Penat Di Hadapan Skrin</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Bekerja dalam blok masa 25 minit diikuti rehat 5 minit mampu menggandakan kecekapan minda anda sepanjang hari.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>3 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="keselamatan-akaun-digital" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-cyan-600 to-blue-700 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Teknologi &amp; AI</span>
+              <span class="text-[11px] text-white/80">3 Disember 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Lindungi Akaun Digital Anda: Panduan Pengesahan Dua Faktor (2FA)</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Kata laluan yang panjang sahaja tidak lagi mencukupi. Ketahui cara mengaktifkan 2FA untuk e-mel, perbankan, dan akaun AdSense anda.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>4 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="tip-seo-asas-blogger" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-indigo-600 to-blue-800 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Teknologi &amp; AI</span>
+              <span class="text-[11px] text-white/80">1 Disember 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Asas SEO Untuk Penulis Blog: Cara Artikel Mudah Dijumpai Di Google</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Pelajari cara memilih tajuk, menyusun subtopik, dan menulis penerangan ringkas supaya artikel anda mendapat trafik organik percuma.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>6 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="bajet-50-30-20" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-teal-600 to-emerald-700 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Kewangan</span>
+              <span class="text-[11px] text-white/80">28 November 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Kaedah Bajet 50/30/20: Cara Mudah Urus Gaji Bulanan Tanpa Stres</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Bahagikan pendapatan bersih kepada keperluan, kehendak, dan simpanan supaya aliran tunai bulanan anda sentiasa terkawal.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>5 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="kemahiran-berfikir-kritis" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-purple-600 to-fuchsia-700 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Pendidikan</span>
+              <span class="text-[11px] text-white/80">25 November 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Membina Kemahiran Berfikir Kritis Dalam Kalangan Pelajar Abad Ke-21</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Bagaimana teknik menyoal dan pembelajaran berasaskan projek melatih murid menilai maklumat dengan lebih matang.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>5 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="nota-berkesan-belajar" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-sky-600 to-indigo-600 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Pendidikan</span>
+              <span class="text-[11px] text-white/80">22 November 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Kaedah Cornell: Teknik Mengambil Nota Yang Membantu Ingatan Jangka Panjang</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Susun halaman nota kepada tiga bahagian ringkas untuk memudahkan ulang kaji pantas sebelum peperiksaan atau mesyuarat.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>4 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="urusan-emel-sifar" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-slate-700 to-slate-900 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Produktiviti</span>
+              <span class="text-[11px] text-white/80">19 November 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Strategi Inbox Zero: Cara Mengurus E-mel Kerja Supaya Tidak Serabut</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Gunakan peraturan dua minit, label automatik, dan jadual semakan tetap agar peti masuk anda sentiasa kemas.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>4 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        
+          <article data-article="rutin-pagi-produktif" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br from-orange-500 to-rose-600 p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">Produktiviti</span>
+              <span class="text-[11px] text-white/80">15 November 2026</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">Membina Rutin Pagi 30 Minit Yang Menentukan Rentak Hari Anda</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">Elakkan menyentuh media sosial sebaik bangun tidur dan gantikan dengan perancangan tiga keutamaan utama harian.</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>4 minit bacaan</span>
+                <span>Baca →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+            <div id="empty-search" class="hidden bg-white rounded-xl border border-slate-200 p-8 text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-search" class="lucide lucide-file-search w-10 h-10 text-slate-300 mx-auto mb-2"><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"></path><path d="m9 18-1.5-1.5"></path><circle cx="5" cy="14" r="3"></circle></svg>
+              <p class="text-sm font-semibold text-slate-700">Tiada artikel ditemui</p>
+              <p class="text-xs text-slate-500 mt-1">Cuba kata kunci lain atau pilih kategori "Semua".</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sidebar -->
+        <aside class="space-y-6">
+          <!-- AdSense Status Card -->
+          
+
+          <!-- AdSense Slot 2: Sidebar Rectangle (300x250) -->
+          
+
+          <!-- Popular Topics -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" class="lucide lucide-trending-up w-4 h-4 text-blue-600"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+              <span>Artikel Popular</span>
+            </h3>
+            <ul id="popular-list" class="space-y-3">
+        <li>
+          <button type="button" data-article="panduan-adsense-malaysia" class="article-card text-left w-full flex items-start gap-3 group cursor-pointer">
+            <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">1</span>
+            <div>
+              <div class="text-xs font-semibold text-slate-800 group-hover:text-blue-600 leading-snug">Panduan Lengkap Lulus Google AdSense Untuk Laman Web Baharu 2026</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Kewangan</div>
+            </div>
+          </button>
+        </li>
+      
+        <li>
+          <button type="button" data-article="ai-produktiviti-harian" class="article-card text-left w-full flex items-start gap-3 group cursor-pointer">
+            <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">2</span>
+            <div>
+              <div class="text-xs font-semibold text-slate-800 group-hover:text-blue-600 leading-snug">5 Cara Praktikal Menggunakan AI Untuk Meningkatkan Produktiviti Kerja</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Teknologi &amp; AI</div>
+            </div>
+          </button>
+        </li>
+      
+        <li>
+          <button type="button" data-article="simpanan-kecemasan" class="article-card text-left w-full flex items-start gap-3 group cursor-pointer">
+            <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">3</span>
+            <div>
+              <div class="text-xs font-semibold text-slate-800 group-hover:text-blue-600 leading-snug">Strategi Membina Tabung Kecemasan 6 Bulan Gaji Secara Konsisten</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Kewangan</div>
+            </div>
+          </button>
+        </li>
+      
+        <li>
+          <button type="button" data-article="pembelajaran-digital-sekolah" class="article-card text-left w-full flex items-start gap-3 group cursor-pointer">
+            <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">4</span>
+            <div>
+              <div class="text-xs font-semibold text-slate-800 group-hover:text-blue-600 leading-snug">Transformasi Bilik Darjah Digital: Alat Percuma Untuk Pendidik</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">Pendidikan</div>
+            </div>
+          </button>
+        </li>
+      </ul>
+          </div>
+
+          <!-- Newsletter / Quick Note -->
+          <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-blue-950 mb-1">Tip Lulus AdSense</h3>
+            <p class="text-xs text-blue-800 leading-relaxed mb-3">
+              Pastikan anda mempunyai sekurang-kurangnya 10–15 artikel asli, domain sendiri (.com / .my), serta halaman Dasar Privasi &amp; Hubungi Kami yang lengkap sebelum memohon.
+            </p>
+            <button type="button" data-nav="privacy" class="nav-trigger text-xs font-semibold text-blue-700 hover:underline cursor-pointer">
+              Semak Dasar Privasi →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW: SINGLE ARTICLE READER -->
+    <section id="view-article" class="page-view hidden">
+      <button type="button" id="btn-back-home" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 mb-5 cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" class="lucide lucide-arrow-left w-4 h-4"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+        <span>Kembali ke Senarai Artikel</span>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <article class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div id="article-reader-meta" class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3"></div>
+          <h1 id="article-reader-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-4"></h1>
+          <div id="article-reader-banner" class="h-48 sm:h-60 rounded-xl mb-6 flex items-center justify-center text-white p-6"></div>
+
+          <!-- Part 1 of Article -->
+          <div id="article-reader-body-1" class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4"></div>
+
+          <!-- AdSense Slot 3: In-Article Ad -->
+          
+
+          <!-- Part 2 of Article -->
+          <div id="article-reader-body-2" class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4"></div>
+        </article>
+
+        <!-- Sidebar in Article View -->
+        <aside class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Bacaan Seterusnya</h3>
+            <div id="related-articles" class="space-y-3"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW: ABOUT US -->
+    <section id="view-about" class="page-view hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 max-w-4xl mx-auto shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3">Tentang Kami</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Mengenai InfoBijak.my</h1>
+        <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p>
+            <strong>InfoBijak.my</strong> ialah portal perkongsian ilmu digital yang memfokuskan kepada panduan teknologi terkini, kecerdasan buatan (AI), pengurusan kewangan peribadi, serta tip produktiviti untuk masyarakat Malaysia.
+          </p>
+          <p>
+            Misi kami adalah untuk menyampaikan maklumat yang tepat, mudah difahami dalam Bahasa Melayu, dan praktikal untuk diaplikasikan dalam kehidupan seharian mahupun kerjaya.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-bold text-slate-900 text-base mb-1">Kandungan Asli</div>
+              <p class="text-xs text-slate-500">Setiap artikel ditulis dan disemak untuk memastikan ketepatan fakta dan nilai tambah kepada pembaca.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-bold text-slate-900 text-base mb-1">Mesra Pembaca</div>
+              <p class="text-xs text-slate-500">Reka bentuk responsif yang selesa dibaca di telefon pintar, tablet, dan komputer.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-bold text-slate-900 text-base mb-1">Komuniti Terbuka</div>
+              <p class="text-xs text-slate-500">Kami mengalu-alukan cadangan topik serta maklum balas membina daripada pembaca.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PRIVACY POLICY (Required by Google AdSense) -->
+    <section id="view-privacy" class="page-view hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 max-w-4xl mx-auto shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-3">Dokumen Wajib AdSense</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Dasar Privasi (Privacy Policy)</h1>
+        <p class="text-xs text-slate-400 mb-6">Kemas kini terakhir: Disember 2026</p>
+        <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+          <p>
+            Di <strong>InfoBijak.my</strong>, privasi pengunjung adalah keutamaan kami. Dokumen Dasar Privasi ini menerangkan jenis maklumat yang dikumpul dan direkodkan oleh laman web ini serta bagaimana kami menggunakannya.
+          </p>
+          <h2 class="text-base font-bold text-slate-900 pt-2">1. Fail Log (Log Files)</h2>
+          <p>
+            Seperti kebanyakan laman web lain, InfoBijak.my menggunakan fail log. Maklumat di dalam fail log merangkumi alamat Protokol Internet (IP), jenis pelayar web, Penyedia Perkhidmatan Internet (ISP), cap tarikh dan masa, halaman rujukan/keluar, dan jumlah klik untuk menganalisis trend dan mentadbir laman web.
+          </p>
+          <h2 class="text-base font-bold text-slate-900 pt-2">2. Kuki Google AdSense &amp; Rakan Iklan Pihak Ketiga</h2>
+          <p>
+            Google, sebagai vendor pihak ketiga, menggunakan kuki (termasuk kuki DART) untuk menyiarkan iklan kepada pengunjung berdasarkan lawatan mereka ke laman web ini dan laman web lain di internet. Pengunjung boleh memilih untuk tidak menggunakan kuki pengiklanan diperibadikan dengan melayari halaman Tetapan Iklan Google (Google Ads Settings).
+          </p>
+          <h2 class="text-base font-bold text-slate-900 pt-2">3. Persetujuan</h2>
+          <p>
+            Dengan menggunakan laman web kami, anda dengan ini bersetuju dengan Dasar Privasi kami dan terma-termanya. Jika anda mempunyai sebarang pertanyaan, sila hubungi kami melalui halaman Hubungi Kami.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: DISCLAIMER -->
+    <section id="view-disclaimer" class="page-view hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 max-w-4xl mx-auto shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold mb-3">Maklumat Undang-Undang</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Penafian (Disclaimer)</h1>
+        <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+          <p>
+            Semua maklumat di laman web <strong>InfoBijak.my</strong> diterbitkan dengan niat baik dan untuk tujuan maklumat umum serta pendidikan sahaja. Kami tidak membuat sebarang jaminan tentang kesempurnaan, kebolehpercayaan, dan ketepatan maklumat ini.
+          </p>
+          <p>
+            Sebarang tindakan yang anda ambil berdasarkan maklumat yang terdapat di laman web ini adalah atas risiko anda sendiri. InfoBijak.my tidak akan bertanggungjawab ke atas sebarang kerugian atau kerosakan berkaitan penggunaan laman web kami.
+          </p>
+          <p>
+            Artikel berkaitan kewangan atau pelaburan bukanlah nasihat kewangan rasmi. Sila rujuk penasihat kewangan berlesen sebelum membuat keputusan pelaburan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CONTACT US -->
+    <section id="view-contact" class="page-view hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 max-w-2xl mx-auto shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3">Sokongan &amp; Pertanyaan</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Hubungi Kami</h1>
+        <p class="text-sm text-slate-500 mb-6">Ada soalan, cadangan kerjasama, atau laporan isu? Hantar mesej kepada kami di bawah.</p>
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Penuh</label>
+            <input id="contact-name" type="text" required="" placeholder="Contoh: Ahmad Razak" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label for="contact-email" class="block text-xs font-semibold text-slate-700 mb-1">Alamat E-mel</label>
+            <input id="contact-email" type="email" required="" placeholder="nama@contoh.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+          </div>
+          <div>
+            <label for="contact-message" class="block text-xs font-semibold text-slate-700 mb-1">Mesej</label>
+            <textarea id="contact-message" rows="4" required="" placeholder="Tulis mesej anda di sini..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-lg transition cursor-pointer">
+            Hantar Mesej
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AdSense Slot 4: Footer Banner -->
+  <div class="max-w-6xl w-full mx-auto px-4 pb-6">
+    
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 px-4 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-bold text-white">InfoBijak.my</span> © 2026. Hak Cipta Terpelihara.
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" data-nav="home" class="nav-trigger hover:text-white cursor-pointer">Utama</button>
+        <button type="button" data-nav="about" class="nav-trigger hover:text-white cursor-pointer">Tentang Kami</button>
+        <button type="button" data-nav="privacy" class="nav-trigger hover:text-white cursor-pointer">Dasar Privasi</button>
+        <button type="button" data-nav="disclaimer" class="nav-trigger hover:text-white cursor-pointer">Penafian</button>
+        <button type="button" data-nav="contact" class="nav-trigger hover:text-white cursor-pointer">Hubungi Kami</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Tampal Kod AdSense -->
+  
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-circle-2" class="lucide lucide-check-circle-2 w-4 h-4 text-emerald-400"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const ARTICLES = [
+      {
+        id: 'panduan-adsense-malaysia',
+        title: 'Panduan Lengkap Lulus Google AdSense Untuk Laman Web Baharu 2026',
+        category: 'Kewangan',
+        date: '14 Disember 2026',
+        readTime: '6 minit bacaan',
+        gradient: 'from-blue-600 to-indigo-700',
+        featured: true,
+        excerpt: 'Ketahui syarat wajib, struktur halaman penting seperti Dasar Privasi, dan strategi kandungan asli supaya permohonan Google AdSense anda diluluskan dengan cepat.',
+        part1: [
+          'Menjana pendapatan pasif melalui Google AdSense kekal menjadi antara cara paling popular bagi pemilik blog dan portal informasi di Malaysia. Namun, ramai pemohon baharu sering ditolak kerana laman web mereka belum memenuhi garis panduan kualiti Google.',
+          'Langkah pertama yang paling kritikal ialah memastikan laman web anda mempunyai halaman asas yang lengkap: Tentang Kami, Hubungi Kami, Penafian, dan Dasar Privasi yang menyatakan penggunaan kuki pengiklanan pihak ketiga.',
+          'Selain itu, gunakan navigasi yang ringkas dan jelas supaya pelawat serta pengimbas automatik Google dapat memahami struktur laman anda dengan mudah tanpa pautan rosak.'
+        ],
+        part2: [
+          'Dari segi kandungan, terbitkan sekurang-kurangnya 10 hingga 15 artikel asli yang benar-benar membantu pembaca menyelesaikan masalah mereka. Elakkan menyalin teks daripada laman web lain kerana sistem semakan Google mudah mengesan kandungan duplikat.',
+          'Gunakan domain sendiri (.com atau .my) dan pastikan laman web anda dimuatkan dengan pantas melalui sambungan HTTPS yang sah sebelum menghantar permohonan di papan pemuka AdSense.',
+          'Akhir sekali, bersabar sepanjang tempoh semakan yang lazimnya mengambil masa beberapa hari hingga dua minggu, dan teruskan menambah artikel berkualiti secara konsisten.'
+        ]
+      },
+      {
+        id: 'ai-produktiviti-harian',
+        title: '5 Cara Praktikal Menggunakan AI Untuk Meningkatkan Produktiviti Kerja',
+        category: 'Teknologi & AI',
+        date: '12 Disember 2026',
+        readTime: '5 minit bacaan',
+        gradient: 'from-emerald-600 to-teal-700',
+        featured: false,
+        excerpt: 'Bagaimana alat kecerdasan buatan membantu guru, usahawan, dan pekerja pejabat menjimatkan masa sehingga 5 jam seminggu.',
+        part1: [
+          'Kecerdasan buatan (AI) kini bukan lagi teknologi eksklusif untuk pengaturcara. Dengan penggunaan arahan (prompt) yang tepat, AI boleh bertindak sebagai pembantu peribadi untuk merangka e-mel rasmi, meringkaskan laporan panjang, dan menyusun jadual kerja.',
+          'Salah satu kegunaan paling berkesan ialah menjana draf awal kertas kerja atau minit mesyuarat daripada nota ringkas, membolehkan anda fokus kepada semakan dan keputusan strategik.',
+          'Anda juga boleh meminta AI menyusun data mentah kepada bentuk jadual atau senarai semak yang teratur dalam masa beberapa saat sahaja.'
+        ],
+        part2: [
+          'Bagi pencipta kandungan dan pendidik, AI membantu mencadangkan rangka artikel, menyemak tatabahasa, serta menghasilkan idea visual yang menarik untuk pembentangan.',
+          'Kunci utama ialah sentiasa menyemak semula fakta yang dijana oleh AI dan menambah sentuhan pengalaman peribadi anda supaya hasil akhir kekal tepat dan autentik.',
+          'Mulakan dengan satu tugas harian yang paling memakan masa anda, dan bina templat arahan sendiri untuk kegunaan berulang.'
+        ]
+      },
+      {
+        id: 'simpanan-kecemasan',
+        title: 'Strategi Membina Tabung Kecemasan 6 Bulan Gaji Secara Konsisten',
+        category: 'Kewangan',
+        date: '10 Disember 2026',
+        readTime: '4 minit bacaan',
+        gradient: 'from-amber-500 to-orange-600',
+        featured: false,
+        excerpt: 'Mulakan dengan langkah kecil melalui kaedah potongan automatik setiap awal bulan tanpa membebankan perbelanjaan harian.',
+        part1: [
+          'Tabung kecemasan ialah benteng pertama kewangan peribadi apabila berdepan situasi luar jangka seperti kerosakan kenderaan, kos rawatan, atau kehilangan pekerjaan.',
+          'Pakar kewangan menyarankan simpanan berjumlah tiga hingga enam bulan perbelanjaan asas disimpan di dalam akaun yang mudah dicairkan tetapi berasingan daripada akaun perbelanjaan harian.',
+          'Dengan mengasingkan akaun simpanan ini, anda mengurangkan risiko terguna wang tersebut untuk kehendak sementara.'
+        ],
+        part2: [
+          'Jika sasaran enam bulan terasa terlalu besar, mulakan dengan matlamat RM1,000 pertama dalam tempoh tiga bulan. Gunakan konsep bayar diri sendiri dahulu sebaik sahaja gaji masuk.',
+          'Tetapkan pindahan automatik pada hari gaji supaya proses menabung berlaku tanpa perlu bergantung kepada disiplin semata-mata.',
+          'Konsistensi walaupun dengan jumlah RM100 sebulan jauh lebih berkesan daripada menunggu ada lebihan wang di hujung bulan.'
+        ]
+      },
+      {
+        id: 'pembelajaran-digital-sekolah',
+        title: 'Transformasi Bilik Darjah Digital: Alat Percuma Untuk Pendidik',
+        category: 'Pendidikan',
+        date: '8 Disember 2026',
+        readTime: '5 minit bacaan',
+        gradient: 'from-violet-600 to-purple-700',
+        featured: false,
+        excerpt: 'Senarai aplikasi percuma yang memudahkan pengurusan tugasan murid, kuiz interaktif, dan komunikasi bersama ibu bapa.',
+        part1: [
+          'Pendigitalan pendidikan membolehkan guru mengurangkan beban kerja pentadbiran berulang seperti pengiraan markah dan pengurusan borang kehadiran.',
+          'Platform awan seperti Google Workspace for Education membolehkan bahan pengajaran dikongsi serta-merta dan diakses oleh murid dari rumah menggunakan telefon pintar atau komputer riba.',
+          'Selain menjimatkan kertas, rekod tugasan murid juga tersusun rapi dan mudah disemak semula pada bila-bila masa.'
+        ],
+        part2: [
+          'Penggunaan kuiz interaktif secara langsung di dalam kelas terbukti meningkatkan penglibatan murid berbanding kaedah tradisional semata-mata.',
+          'Guru juga boleh membina portal sehenti sekolah atau kelas untuk menghimpunkan pautan penting, jadual waktu, dan pengumuman terkini kepada ibu bapa.',
+          'Mulakan dengan satu alat mudah dahulu, kuasainya bersama rakan sejawat, dan kembangkan secara berperingkat mengikut kesesuaian sekolah.'
+        ]
+      },
+      {
+        id: 'teknik-pomodoro-fokus',
+        title: 'Teknik Pomodoro: Rahsia Kekal Fokus Tanpa Cepat Penat Di Hadapan Skrin',
+        category: 'Produktiviti',
+        date: '5 Disember 2026',
+        readTime: '3 minit bacaan',
+        gradient: 'from-rose-500 to-pink-600',
+        featured: false,
+        excerpt: 'Bekerja dalam blok masa 25 minit diikuti rehat 5 minit mampu menggandakan kecekapan minda anda sepanjang hari.',
+        part1: [
+          'Ramai pekerja mengalami keletihan mental kerana bekerja berterusan tanpa rehat atau sering terganggu oleh notifikasi telefon pintar.',
+          'Teknik Pomodoro membahagikan masa kerja kepada sesi fokus selama 25 minit yang dipisahkan oleh rehat ringkas selama 5 minit.',
+          'Sepanjang 25 minit tersebut, tutup tab media sosial dan fokus hanya pada satu tugasan utama.'
+        ],
+        part2: [
+          'Selepas empat kitaran Pomodoro, ambil rehat yang lebih panjang antara 15 hingga 30 minit untuk menyegarkan semula mata dan minda.',
+          'Kaedah ini melatih otak untuk menghormati masa fokus dan menjadikan tugasan besar terasa lebih ringan untuk diselesaikan.',
+          'Anda hanya perlukan pemasa ringkas di telefon atau pelayar web untuk mula mempraktikkannya hari ini.'
+        ]
+      },
+      {
+        id: 'keselamatan-akaun-digital',
+        title: 'Lindungi Akaun Digital Anda: Panduan Pengesahan Dua Faktor (2FA)',
+        category: 'Teknologi & AI',
+        date: '3 Disember 2026',
+        readTime: '4 minit bacaan',
+        gradient: 'from-cyan-600 to-blue-700',
+        featured: false,
+        excerpt: 'Kata laluan yang panjang sahaja tidak lagi mencukupi. Ketahui cara mengaktifkan 2FA untuk e-mel, perbankan, dan akaun AdSense anda.',
+        part1: [
+          'Ancaman pancingan data (phishing) semakin canggih dan sering menyasarkan pemilik laman web, pencipta kandungan, serta pengguna perbankan dalam talian.',
+          'Pengesahan Dua Faktor atau 2FA menambah lapisan keselamatan kedua selain kata laluan, seperti kod sementara daripada aplikasi pengesah (Authenticator) atau kunci keselamatan.',
+          'Walaupun kata laluan anda bocor, penceroboh masih tidak dapat log masuk tanpa kod pengesahan kedua ini.'
+        ],
+        part2: [
+          'Utamakan penggunaan aplikasi pengesah seperti Google Authenticator berbanding kod SMS kerana aplikasi lebih kebal daripada serangan pertukaran kad SIM.',
+          'Simpan kod sandaran (backup codes) di tempat yang selamat secara luar talian sekiranya telefon anda hilang atau rosak.',
+          'Semak tetapan keselamatan akaun Google utama anda hari ini dan pastikan 2FA diaktifkan sepenuhnya.'
+        ]
+      },
+      {
+        id: 'tip-seo-asas-blogger',
+        title: 'Asas SEO Untuk Penulis Blog: Cara Artikel Mudah Dijumpai Di Google',
+        category: 'Teknologi & AI',
+        date: '1 Disember 2026',
+        readTime: '6 minit bacaan',
+        gradient: 'from-indigo-600 to-blue-800',
+        featured: false,
+        excerpt: 'Pelajari cara memilih tajuk, menyusun subtopik, dan menulis penerangan ringkas supaya artikel anda mendapat trafik organik percuma.',
+        part1: [
+          'Trafik organik daripada enjin carian Google adalah sumber pengunjung paling bernilai untuk laman web yang menjana pendapatan melalui AdSense.',
+          'Mulakan dengan memahami soalan sebenar yang sering ditaip oleh pembaca dalam Bahasa Melayu, kemudian jadikan frasa tersebut sebagai tajuk artikel yang jelas dan tepat.',
+          'Susun kandungan menggunakan perenggan pendek, subjudul yang teratur, dan senarai bernombor supaya pembaca tidak cepat jemu.'
+        ],
+        part2: [
+          'Pastikan laman web anda mesra peranti mudah alih kerana lebih daripada separuh carian internet di Malaysia datang daripada telefon pintar.',
+          'Daftar laman web anda di Google Search Console dan serahkan peta laman (sitemap) supaya artikel baharu lebih cepat diindeks.',
+          'Elakkan memasukkan kata kunci secara berlebihan; tulis secara semula jadi untuk manusia terlebih dahulu sebelum enjin carian.'
+        ]
+      },
+      {
+        id: 'bajet-50-30-20',
+        title: 'Kaedah Bajet 50/30/20: Cara Mudah Urus Gaji Bulanan Tanpa Stres',
+        category: 'Kewangan',
+        date: '28 November 2026',
+        readTime: '5 minit bacaan',
+        gradient: 'from-teal-600 to-emerald-700',
+        featured: false,
+        excerpt: 'Bahagikan pendapatan bersih kepada keperluan, kehendak, dan simpanan supaya aliran tunai bulanan anda sentiasa terkawal.',
+        part1: [
+          'Mengurus gaji bulanan sering menjadi cabaran apabila perbelanjaan kecil yang tidak direkodkan mula menelan baki pendapatan sebelum hujung bulan.',
+          'Formula 50/30/20 menawarkan rangka kerja mudah: 50% untuk keperluan asas seperti sewa rumah, bil utiliti, dan makanan; 30% untuk kehendak atau gaya hidup; dan 20% lagi khusus untuk simpanan serta pelaburan.',
+          'Kelebihan kaedah ini ialah anda tidak perlu mengira setiap sen secara rumit, cukup sekadar memastikan setiap kategori berada dalam julat peratusan yang sihat.'
+        ],
+        part2: [
+          'Jika kos sara hidup di bandar menyebabkan keperluan melebihi 50%, anda boleh menyesuaikan nisbah tersebut kepada 60/20/20 buat sementara waktu.',
+          'Gunakan aplikasi catatan perbelanjaan atau hamparan ringkas untuk menyemak aliran tunai pada setiap hujung minggu.',
+          'Apabila hutang jangka pendek berkurangan, salurkan lebihan tersebut ke bahagian simpanan untuk mempercepatkan matlamat kewangan anda.'
+        ]
+      },
+      {
+        id: 'kemahiran-berfikir-kritis',
+        title: 'Membina Kemahiran Berfikir Kritis Dalam Kalangan Pelajar Abad Ke-21',
+        category: 'Pendidikan',
+        date: '25 November 2026',
+        readTime: '5 minit bacaan',
+        gradient: 'from-purple-600 to-fuchsia-700',
+        featured: false,
+        excerpt: 'Bagaimana teknik menyoal dan pembelajaran berasaskan projek melatih murid menilai maklumat dengan lebih matang.',
+        part1: [
+          'Dalam era lambakan maklumat digital, keupayaan menghafal fakta semata-mata tidak lagi mencukupi untuk menyediakan pelajar menghadapi dunia pekerjaan masa hadapan.',
+          'Kemahiran berfikir kritis membantu pelajar membezakan antara fakta sahih, pendapat peribadi, dan maklumat palsu yang tersebar di media sosial.',
+          'Guru boleh menggalakkan kemahiran ini dengan menggunakan soalan terbuka yang meminta pelajar menjelaskan sebab di sebalik jawapan mereka.'
+        ],
+        part2: [
+          'Pembelajaran berasaskan projek (PBL) juga sangat berkesan kerana pelajar perlu mengenal pasti masalah sebenar di komuniti mereka dan mencadangkan penyelesaian praktikal.',
+          'Aktiviti perbincangan berkumpulan secara berstruktur melatih pelajar mendengar sudut pandang berbeza dengan penuh adab dan hujah yang berasas.',
+          'Ibu bapa di rumah turut boleh menyokong usaha ini dengan berbincang tentang berita harian atau dokumentari ringkas bersama anak-anak.'
+        ]
+      },
+      {
+        id: 'nota-berkesan-belajar',
+        title: 'Kaedah Cornell: Teknik Mengambil Nota Yang Membantu Ingatan Jangka Panjang',
+        category: 'Pendidikan',
+        date: '22 November 2026',
+        readTime: '4 minit bacaan',
+        gradient: 'from-sky-600 to-indigo-600',
+        featured: false,
+        excerpt: 'Susun halaman nota kepada tiga bahagian ringkas untuk memudahkan ulang kaji pantas sebelum peperiksaan atau mesyuarat.',
+        part1: [
+          'Ramai pelajar menyalin semula setiap perkataan yang disebut oleh pensyarah atau guru tanpa sempat memproses maksudnya.',
+          'Kaedah Cornell membahagikan kertas nota kepada tiga zon utama: lajur kanan yang lebih luas untuk isi penting, lajur kiri untuk kata kunci atau soalan, dan ruang bawah untuk rumusan ringkas.',
+          'Struktur ini memaksa otak anda menapis maklumat utama semasa sesi pembelajaran berlangsung.'
+        ],
+        part2: [
+          'Ketika mengulang kaji, tutup bahagian kanan dan cuba jawab soalan atau terangkan kata kunci yang berada di lajur kiri dengan perkataan sendiri.',
+          'Teknik ujian kendiri ini terbukti jauh lebih berkesan berbanding sekadar membaca semula buku teks berulang kali.',
+          'Anda boleh mempraktikkan susun atur Cornell di dalam buku nota fizikal mahupun aplikasi nota digital di tablet.'
+        ]
+      },
+      {
+        id: 'urusan-emel-sifar',
+        title: 'Strategi Inbox Zero: Cara Mengurus E-mel Kerja Supaya Tidak Serabut',
+        category: 'Produktiviti',
+        date: '19 November 2026',
+        readTime: '4 minit bacaan',
+        gradient: 'from-slate-700 to-slate-900',
+        featured: false,
+        excerpt: 'Gunakan peraturan dua minit, label automatik, dan jadual semakan tetap agar peti masuk anda sentiasa kemas.',
+        part1: [
+          'Peti masuk e-mel yang dipenuhi ratusan mesej belum dibaca sering menjadi punca tekanan dan menyebabkan tugasan penting terlepas pandang.',
+          'Konsep Inbox Zero bukan bermaksud anda mesti memadam semua e-mel, sebaliknya memproses setiap e-mel baharu dengan tindakan jelas: balas, arkibkan, jadualkan, atau padam.',
+          'Amalkan peraturan dua minit: jika sesuatu e-mel boleh dibalas dalam masa kurang dua minit, selesaikan terus tanpa menangguh.'
+        ],
+        part2: [
+          'Sediakan penapis automatik (filter) untuk menghantar surat berita dan resit pembelian terus ke folder khas supaya peti masuk utama hanya untuk komunikasi penting.',
+          'Tetapkan dua atau tiga waktu khusus sehari untuk menyemak e-mel berbanding membiarkan tab e-mel terbuka sepanjang masa.',
+          'Dengan peti masuk yang terkawal, anda dapat memulakan hari kerja dengan fikiran yang lebih tenang dan teratur.'
+        ]
+      },
+      {
+        id: 'rutin-pagi-produktif',
+        title: 'Membina Rutin Pagi 30 Minit Yang Menentukan Rentak Hari Anda',
+        category: 'Produktiviti',
+        date: '15 November 2026',
+        readTime: '4 minit bacaan',
+        gradient: 'from-orange-500 to-rose-600',
+        featured: false,
+        excerpt: 'Elakkan menyentuh media sosial sebaik bangun tidur dan gantikan dengan perancangan tiga keutamaan utama harian.',
+        part1: [
+          'Cara anda menghabiskan 30 minit pertama selepas bangun tidur memberi kesan besar terhadap tahap fokus dan emosi sepanjang hari.',
+          'Membuka media sosial serta-merta mendedahkan otak kepada berita rawak dan perbandingan sosial sebelum anda sempat menetapkan hala tuju hari anda sendiri.',
+          'Sebaliknya, mulakan pagi dengan segelas air kosong, regangan ringan, dan suasana tenang tanpa gangguan skrin.'
+        ],
+        part2: [
+          'Luangkan lima minit untuk menulis tiga tugasan paling penting yang mesti diselesaikan pada hari tersebut di atas sekeping nota atau aplikasi tugasan.',
+          'Apabila tiga keutamaan ini berjaya diselesaikan sebelum tengah hari, baki hari anda akan terasa jauh lebih produktif.',
+          'Rutin yang ringkas tetapi realistik lebih mudah dikekalkan berbanding jadual pagi yang terlalu ketat.'
+        ]
+      }
+    ];
+
+    let state = {
+      view: 'home',
+      category: 'Semua',
+      search: '',
+      activeArticleId: null,
+      adsense: {
+        siteName: 'InfoBijak.my',
+        headCode: '',
+        slotHeader: '',
+        slotSidebar: '',
+        slotInArticle: '',
+        slotFooter: ''
+      }
+    };
+
+    const STORAGE_KEY = 'infobijak_adsense_config_v1';
+
+    function loadSavedAdSense() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.adsense = { ...state.adsense, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveAdSense() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.adsense));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function switchView(viewName, articleId = null) {
+      state.view = viewName;
+      if (articleId) state.activeArticleId = articleId;
+
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === viewName || (viewName === 'article' && btn.dataset.nav === 'home');
+        if (active) {
+          btn.classList.add('text-blue-600', 'bg-blue-50', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'font-medium');
+        } else {
+          btn.classList.remove('text-blue-600', 'bg-blue-50', 'font-semibold');
+          btn.classList.add('text-slate-600', 'font-medium');
+        }
+      });
+
+      document.getElementById('mobile-menu').classList.add('hidden');
+      if (viewName === 'article' && state.activeArticleId) {
+        renderArticleReader(state.activeArticleId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHome() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = ARTICLES.filter(a => {
+        const catOk = state.category === 'Semua' || a.category === state.category;
+        const searchOk = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+        return catOk && searchOk;
+      });
+
+      const featured = filtered.find(a => a.featured) || filtered[0];
+      const featuredEl = document.getElementById('featured-container');
+
+      if (featured && !q && state.category === 'Semua') {
+        featuredEl.innerHTML = `
+          <div data-article="${featured.id}" class="article-card group cursor-pointer rounded-2xl bg-gradient-to-br ${featured.gradient} text-white p-6 sm:p-8 shadow-md hover:shadow-lg transition">
+            <div class="flex items-center gap-2 text-xs font-semibold text-white/85 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">Pilihan Editor</span>
+              <span>&bull;</span>
+              <span>${featured.category}</span>
+              <span>&bull;</span>
+              <span>${featured.readTime}</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-3 group-hover:underline">${featured.title}</h1>
+            <p class="text-sm text-white/90 leading-relaxed mb-5 max-w-2xl">${featured.excerpt}</p>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white text-slate-900 px-4 py-2 rounded-lg">
+              Baca Artikel Penuh &rarr;
+            </span>
+          </div>
+        `;
+      } else {
+        featuredEl.innerHTML = '';
+      }
+
+      const listItems = (featured && !q && state.category === 'Semua')
+        ? filtered.filter(a => a.id !== featured.id)
+        : filtered;
+
+      const gridEl = document.getElementById('articles-grid');
+      const emptyEl = document.getElementById('empty-search');
+      document.getElementById('article-count').textContent = `${filtered.length} artikel`;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        gridEl.innerHTML = listItems.map(a => `
+          <article data-article="${a.id}" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br ${a.gradient} p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">${a.category}</span>
+              <span class="text-[11px] text-white/80">${a.date}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">${a.title}</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">${a.excerpt}</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>${a.readTime}</span>
+                <span>Baca &rarr;</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Popular list
+      const popEl = document.getElementById('popular-list');
+      popEl.innerHTML = ARTICLES.slice(0, 4).map((a, idx) => `
+        <li>
+          <button type="button" data-article="${a.id}" class="article-card text-left w-full flex items-start gap-3 group cursor-pointer">
+            <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">${idx + 1}</span>
+            <div>
+              <div class="text-xs font-semibold text-slate-800 group-hover:text-blue-600 leading-snug">${a.title}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${a.category}</div>
+            </div>
+          </button>
+        </li>
+      `).join('');
+
+      document.querySelectorAll('.article-card').forEach(el => {
+        el.addEventListener('click', () => {
+          switchView('article', el.dataset.article);
+        });
+      });
+    }
+
+    function renderArticleReader(articleId) {
+      const art = ARTICLES.find(a => a.id === articleId);
+      if (!art) return;
+
+      document.getElementById('article-reader-meta').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold">${art.category}</span>
+        <span>&bull;</span>
+        <span>${art.date}</span>
+        <span>&bull;</span>
+        <span>${art.readTime}</span>
+      `;
+      document.getElementById('article-reader-title').textContent = art.title;
+
+      const banner = document.getElementById('article-reader-banner');
+      banner.className = `h-44 sm:h-56 rounded-xl mb-6 bg-gradient-to-br ${art.gradient} flex items-end p-6 text-white`;
+      banner.innerHTML = `<p class="text-sm sm:text-base font-medium text-white/95 max-w-xl">${art.excerpt}</p>`;
+
+      document.getElementById('article-reader-body-1').innerHTML = art.part1.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('article-reader-body-2').innerHTML = art.part2.map(p => `<p>${p}</p>`).join('');
+
+      const related = ARTICLES.filter(a => a.id !== art.id).slice(0, 3);
+      document.getElementById('related-articles').innerHTML = related.map(r => `
+        <button type="button" data-article="${r.id}" class="related-card text-left w-full p-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition cursor-pointer">
+          <div class="text-[11px] font-semibold text-blue-600 mb-1">${r.category}</div>
+          <div class="text-xs font-bold text-slate-800 leading-snug">${r.title}</div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.related-card').forEach(btn => {
+        btn.addEventListener('click', () => switchView('article', btn.dataset.article));
+      });
+    }
+
+    function updateAdSlotsPreview() {
+      if (document.documentElement.dataset.exported === 'true') return;
+      const { headCode, slotHeader, slotSidebar, slotInArticle, slotFooter } = state.adsense;
+      const count = [headCode, slotHeader, slotSidebar, slotInArticle, slotFooter].filter(v => v.trim().length > 0).length;
+
+      const badge = document.getElementById('adsense-badge');
+      if (count === 0) {
+        badge.textContent = 'Belum Diisi';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300';
+      } else {
+        badge.textContent = `${count}/5 Kod Diisi`;
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+      }
+
+      const renderSlotStatus = (elId, code, label, defaultSub) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (code.trim()) {
+          el.className = 'min-h-[76px] rounded-lg bg-emerald-50 border border-emerald-200 flex flex-col items-center justify-center px-4 py-3 text-emerald-800 text-xs';
+          el.innerHTML = `
+            <span class="font-bold flex items-center gap-1.5">Kod AdSense Aktif (${label})</span>
+            <span class="text-[11px] text-emerald-700 mt-0.5">Iklan sebenar Google AdSense akan dipaparkan selepas dimuat naik ke domain anda.</span>
+          `;
+        } else {
+          el.className = 'ad-placeholder min-h-[76px] rounded-lg flex flex-col items-center justify-center px-4 py-2 text-slate-500 text-xs';
+          el.innerHTML = `<span class="font-medium text-slate-600">${label}</span><span class="text-[11px] text-slate-400">${defaultSub}</span>`;
+        }
+      };
+
+      renderSlotStatus('ad-slot-header', slotHeader, 'Slot Iklan AdSense #1 (Atas)', 'Klik "Tampal Kod AdSense" di atas untuk masukkan kod unit iklan anda.');
+      renderSlotStatus('ad-slot-sidebar', slotSidebar, 'Slot Iklan AdSense #2 (Sidebar)', 'Saiz disyorkan: 300x250 atau Responsif');
+      renderSlotStatus('ad-slot-inarticle', slotInArticle, 'Slot Iklan AdSense #3 (Tengah Artikel)', 'Kadar klik (CTR) tertinggi untuk pembaca artikel.');
+      renderSlotStatus('ad-slot-footer', slotFooter, 'Slot Iklan AdSense #4 (Bawah)', 'Iklan responsif sebelum bahagian footer laman web.');
+    }
+
+    function openAdSenseModal() {
+      document.getElementById('input-site-name').value = state.adsense.siteName || 'InfoBijak.my';
+      document.getElementById('input-head-code').value = state.adsense.headCode || '';
+      document.getElementById('input-slot-header').value = state.adsense.slotHeader || '';
+      document.getElementById('input-slot-sidebar').value = state.adsense.slotSidebar || '';
+      document.getElementById('input-slot-inarticle').value = state.adsense.slotInArticle || '';
+      document.getElementById('input-slot-footer').value = state.adsense.slotFooter || '';
+      document.getElementById('adsense-modal').classList.remove('hidden');
+    }
+
+    function closeAdSenseModal() {
+      document.getElementById('adsense-modal').classList.add('hidden');
+    }
+
+    function collectModalInputs() {
+      state.adsense.siteName = document.getElementById('input-site-name').value.trim() || 'InfoBijak.my';
+      state.adsense.headCode = document.getElementById('input-head-code').value.trim();
+      state.adsense.slotHeader = document.getElementById('input-slot-header').value.trim();
+      state.adsense.slotSidebar = document.getElementById('input-slot-sidebar').value.trim();
+      state.adsense.slotInArticle = document.getElementById('input-slot-inarticle').value.trim();
+      state.adsense.slotFooter = document.getElementById('input-slot-footer').value.trim();
+      saveAdSense();
+      updateAdSlotsPreview();
+    }
+
+    function exportCleanHtml() {
+      collectModalInputs();
+      const clone = document.documentElement.cloneNode(true);
+      clone.setAttribute('data-exported', 'true');
+
+      // Remove builder/editor UI from exported production HTML
+      const topBar = clone.querySelector('.bg-slate-900.text-slate-200');
+      if (topBar) topBar.remove();
+      const modal = clone.querySelector('#adsense-modal');
+      if (modal) modal.remove();
+      const statusCard = clone.querySelector('#btn-sidebar-adsense')?.closest('div');
+      if (statusCard) statusCard.remove();
+
+      // Inject head AdSense script
+      const head = clone.querySelector('head');
+      if (head && state.adsense.headCode) {
+        const marker = document.createComment(' Google AdSense Global Code ');
+        head.appendChild(marker);
+        const temp = document.createElement('div');
+        temp.innerHTML = state.adsense.headCode;
+        Array.from(temp.childNodes).forEach(n => head.appendChild(n.cloneNode(true)));
+      }
+
+      // Inject ad slots (or hide empty placeholder boxes in production)
+      const injectSlot = (id, code) => {
+        const el = clone.querySelector(`#${id}`);
+        if (!el) return;
+        const wrapper = el.parentElement;
+        if (code) {
+          if (wrapper) {
+            wrapper.className = 'w-full flex justify-center items-center my-2';
+            const label = wrapper.querySelector('.uppercase');
+            if (label) label.remove();
+          }
+          el.className = 'w-full flex justify-center items-center';
+          el.innerHTML = code;
+        } else if (wrapper) {
+          wrapper.remove();
+        }
+      };
+      injectSlot('ad-slot-header', state.adsense.slotHeader);
+      injectSlot('ad-slot-sidebar', state.adsense.slotSidebar);
+      injectSlot('ad-slot-inarticle', state.adsense.slotInArticle);
+      injectSlot('ad-slot-footer', state.adsense.slotFooter);
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Fail index.html siap dengan kod AdSense berjaya dimuat turun!');
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedAdSense();
+      renderHome();
+      updateAdSlotsPreview();
+      if (window.lucide) lucide.createIcons();
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.nav));
+      });
+
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            if (b === btn) {
+              b.className = 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm cursor-pointer transition';
+            } else {
+              b.className = 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition';
+            }
+          });
+          renderHome();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderHome();
+      });
+
+      document.getElementById('btn-back-home').addEventListener('click', () => switchView('home'));
+      document.getElementById('btn-open-adsense').addEventListener('click', openAdSenseModal);
+      document.getElementById('btn-sidebar-adsense').addEventListener('click', openAdSenseModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeAdSenseModal);
+      document.getElementById('btn-download-top').addEventListener('click', exportCleanHtml);
+      document.getElementById('btn-export-html').addEventListener('click', exportCleanHtml);
+
+      document.getElementById('btn-save-adsense').addEventListener('click', () => {
+        collectModalInputs();
+        closeAdSenseModal();
+        showToast('Kod AdSense disimpan! Pratonton slot iklan telah dikemas kini.');
+      });
+
+      document.getElementById('btn-fill-sample').addEventListener('click', () => {
+        document.getElementById('input-head-code').value = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" crossorigin="anonymous"><\/script>';
+        document.getElementById('input-slot-header').value = '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1234567890123456" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
+        document.getElementById('input-slot-sidebar').value = '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1234567890123456" data-ad-slot="2222222222" data-ad-format="rectangle"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
+        document.getElementById('input-slot-inarticle').value = '<ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1234567890123456" data-ad-slot="3333333333"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
+        document.getElementById('input-slot-footer').value = '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1234567890123456" data-ad-slot="4444444444" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
+        showToast('Contoh kod AdSense diisi. Gantikan nombor ca-pub dengan ID anda sendiri.');
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Terima kasih! Mesej anda telah direkodkan.');
+      });
+    });
+  </script>
+
+</body></html>
