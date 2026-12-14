@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InfoBijak.my — Portal Ilmu, Teknologi &amp; Kewangan</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .ad-placeholder {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(148, 163, 184, 0.08),
+        rgba(148, 163, 184, 0.08) 10px,
+        rgba(148, 163, 184, 0.14) 10px,
+        rgba(148, 163, 184, 0.14) 20px
+      );
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Utility Bar -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Templat Laman Web Mesra Google AdSense
+        </span>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <span class="hidden sm:inline text-slate-400">Lengkap dengan Dasar Privasi, Penafian &amp; Slot Iklan</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-open-adsense" type="button" class="inline-flex items-center gap-1.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3 py-1 rounded-md transition cursor-pointer">
+          <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+          <span>Tampal Kod AdSense</span>
+        </button>
+        <button id="btn-download-top" type="button" class="inline-flex items-center gap-1.5 bg-slate-700 hover:bg-slate-600 text-white font-medium px-3 py-1 rounded-md transition cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">Muat Turun HTML</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header & Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <button type="button" data-nav="home" class="nav-trigger flex items-center gap-2.5 text-left cursor-pointer">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+          IB
+        </div>
+        <div>
+          <span class="font-extrabold text-lg tracking-tight text-slate-900 block leading-none">InfoBijak<span class="text-blue-600">.my</span></span>
+          <span class="text-[11px] text-slate-500 font-medium">Ilmu &bull; Teknologi &bull; Kewangan</span>
+        </div>
+      </button>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1">
+        <button type="button" data-nav="home" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50 cursor-pointer">Utama</button>
+        <button type="button" data-nav="about" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">Tentang Kami</button>
+        <button type="button" data-nav="privacy" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">Dasar Privasi</button>
+        <button type="button" data-nav="disclaimer" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">Penafian</button>
+        <button type="button" data-nav="contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 cursor-pointer">Hubungi Kami</button>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="btn-mobile-menu" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 cursor-pointer" aria-label="Menu">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1">
+      <button type="button" data-nav="home" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-semibold text-blue-600 bg-blue-50">Utama</button>
+      <button type="button" data-nav="about" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Tentang Kami</button>
+      <button type="button" data-nav="privacy" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Dasar Privasi</button>
+      <button type="button" data-nav="disclaimer" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Penafian</button>
+      <button type="button" data-nav="contact" class="nav-link block w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100">Hubungi Kami</button>
+    </div>
+  </header>
+
+  <!-- AdSense Slot 1: Header Leaderboard Banner (728x90) -->
+  <div class="max-w-6xl w-full mx-auto px-4 pt-5">
+    <div id="slot-header-container" class="rounded-xl border border-dashed border-slate-300 bg-white p-3 text-center">
+      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Ruang Iklan (Header Banner 728x90 / Responsif)</div>
+      <div id="ad-slot-header" class="ad-placeholder min-h-[76px] rounded-lg flex flex-col items-center justify-center px-4 py-2 text-slate-500 text-xs">
+        <span class="font-medium text-slate-600">Slot Iklan AdSense #1 (Atas)</span>
+        <span class="text-[11px] text-slate-400">Klik "Tampal Kod AdSense" di atas untuk masukkan kod unit iklan anda.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="page-view">
+      <!-- Search & Category Filter Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div id="category-filters" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-cat="Semua" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm cursor-pointer transition">Semua</button>
+          <button type="button" data-cat="Teknologi & AI" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">Teknologi &amp; AI</button>
+          <button type="button" data-cat="Kewangan" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">Kewangan</button>
+          <button type="button" data-cat="Pendidikan" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">Pendidikan</button>
+          <button type="button" data-cat="Produktiviti" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">Produktiviti</button>
+        </div>
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="search-input" type="text" placeholder="Cari artikel atau topik..." class="w-full pl-9 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" />
+        </div>
+      </div>
+
+      <!-- Grid: Main Articles + Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <!-- Left 2 Columns: Featured + Articles Grid -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Featured Hero Article -->
+          <div id="featured-container"></div>
+
+          <!-- Article List -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-bold text-slate-900">Artikel Terkini</h2>
+              <span id="article-count" class="text-xs text-slate-500 font-medium"></span>
+            </div>
+            <div id="articles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-5"></div>
+            <div id="empty-search" class="hidden bg-white rounded-xl border border-slate-200 p-8 text-center">
+              <i data-lucide="file-search" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
+              <p class="text-sm font-semibold text-slate-700">Tiada artikel ditemui</p>
+              <p class="text-xs text-slate-500 mt-1">Cuba kata kunci lain atau pilih kategori "Semua".</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sidebar -->
+        <aside class="space-y-6">
+          <!-- AdSense Status Card -->
+          <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Status AdSense</span>
+              <span id="adsense-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">Belum Diisi</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed mb-4">
+              Tampal kod <code class="bg-slate-700 px-1 py-0.5 rounded text-amber-300">ca-pub</code> dan unit iklan anda, kemudian muat turun fail HTML siap guna untuk dimuat naik ke hosting anda.
+            </p>
+            <button type="button" id="btn-sidebar-adsense" class="w-full py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+              <i data-lucide="settings-2" class="w-3.5 h-3.5"></i>
+              <span>Urus &amp; Tampal Kod AdSense</span>
+            </button>
+          </div>
+
+          <!-- AdSense Slot 2: Sidebar Rectangle (300x250) -->
+          <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-4 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-2">Ruang Iklan (Sidebar 300x250)</div>
+            <div id="ad-slot-sidebar" class="ad-placeholder min-h-[230px] rounded-xl flex flex-col items-center justify-center p-4 text-slate-500 text-xs">
+              <i data-lucide="layout-template" class="w-7 h-7 text-slate-400 mb-2"></i>
+              <span class="font-medium text-slate-600">Slot Iklan AdSense #2 (Sidebar)</span>
+              <span class="text-[11px] text-slate-400 mt-1">Saiz disyorkan: 300x250 atau Responsif</span>
+            </div>
+          </div>
+
+          <!-- Popular Topics -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <i data-lucide="trending-up" class="w-4 h-4 text-blue-600"></i>
+              <span>Artikel Popular</span>
+            </h3>
+            <ul id="popular-list" class="space-y-3"></ul>
+          </div>
+
+          <!-- Newsletter / Quick Note -->
+          <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5">
+            <h3 class="text-sm font-bold text-blue-950 mb-1">Tip Lulus AdSense</h3>
+            <p class="text-xs text-blue-800 leading-relaxed mb-3">
+              Pastikan anda mempunyai sekurang-kurangnya 10&ndash;15 artikel asli, domain sendiri (.com / .my), serta halaman Dasar Privasi &amp; Hubungi Kami yang lengkap sebelum memohon.
+            </p>
+            <button type="button" data-nav="privacy" class="nav-trigger text-xs font-semibold text-blue-700 hover:underline cursor-pointer">
+              Semak Dasar Privasi &rarr;
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW: SINGLE ARTICLE READER -->
+    <section id="view-article" class="page-view hidden">
+      <button type="button" id="btn-back-home" class="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:text-blue-700 mb-5 cursor-pointer">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>Kembali ke Senarai Artikel</span>
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        <article class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+          <div id="article-reader-meta" class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-3"></div>
+          <h1 id="article-reader-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight mb-4"></h1>
+          <div id="article-reader-banner" class="h-48 sm:h-60 rounded-xl mb-6 flex items-center justify-center text-white p-6"></div>
+
+          <!-- Part 1 of Article -->
+          <div id="article-reader-body-1" class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4"></div>
+
+          <!-- AdSense Slot 3: In-Article Ad -->
+          <div class="my-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 text-center">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Ruang Iklan (Dalam Artikel / In-Article)</div>
+            <div id="ad-slot-inarticle" class="ad-placeholder min-h-[100px] rounded-lg flex flex-col items-center justify-center p-3 text-slate-500 text-xs">
+              <span class="font-medium text-slate-600">Slot Iklan AdSense #3 (Tengah Artikel)</span>
+              <span class="text-[11px] text-slate-400">Kadar klik (CTR) tertinggi untuk pembaca artikel.</span>
+            </div>
+          </div>
+
+          <!-- Part 2 of Article -->
+          <div id="article-reader-body-2" class="prose prose-slate max-w-none text-slate-700 text-sm sm:text-base leading-relaxed space-y-4"></div>
+        </article>
+
+        <!-- Sidebar in Article View -->
+        <aside class="space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Bacaan Seterusnya</h3>
+            <div id="related-articles" class="space-y-3"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW: ABOUT US -->
+    <section id="view-about" class="page-view hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 max-w-4xl mx-auto shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3">Tentang Kami</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Mengenai InfoBijak.my</h1>
+        <div class="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+          <p>
+            <strong>InfoBijak.my</strong> ialah portal perkongsian ilmu digital yang memfokuskan kepada panduan teknologi terkini, kecerdasan buatan (AI), pengurusan kewangan peribadi, serta tip produktiviti untuk masyarakat Malaysia.
+          </p>
+          <p>
+            Misi kami adalah untuk menyampaikan maklumat yang tepat, mudah difahami dalam Bahasa Melayu, dan praktikal untuk diaplikasikan dalam kehidupan seharian mahupun kerjaya.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-bold text-slate-900 text-base mb-1">Kandungan Asli</div>
+              <p class="text-xs text-slate-500">Setiap artikel ditulis dan disemak untuk memastikan ketepatan fakta dan nilai tambah kepada pembaca.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-bold text-slate-900 text-base mb-1">Mesra Pembaca</div>
+              <p class="text-xs text-slate-500">Reka bentuk responsif yang selesa dibaca di telefon pintar, tablet, dan komputer.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="font-bold text-slate-900 text-base mb-1">Komuniti Terbuka</div>
+              <p class="text-xs text-slate-500">Kami mengalu-alukan cadangan topik serta maklum balas membina daripada pembaca.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PRIVACY POLICY (Required by Google AdSense) -->
+    <section id="view-privacy" class="page-view hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 max-w-4xl mx-auto shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold mb-3">Dokumen Wajib AdSense</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Dasar Privasi (Privacy Policy)</h1>
+        <p class="text-xs text-slate-400 mb-6">Kemas kini terakhir: Disember 2026</p>
+        <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+          <p>
+            Di <strong>InfoBijak.my</strong>, privasi pengunjung adalah keutamaan kami. Dokumen Dasar Privasi ini menerangkan jenis maklumat yang dikumpul dan direkodkan oleh laman web ini serta bagaimana kami menggunakannya.
+          </p>
+          <h2 class="text-base font-bold text-slate-900 pt-2">1. Fail Log (Log Files)</h2>
+          <p>
+            Seperti kebanyakan laman web lain, InfoBijak.my menggunakan fail log. Maklumat di dalam fail log merangkumi alamat Protokol Internet (IP), jenis pelayar web, Penyedia Perkhidmatan Internet (ISP), cap tarikh dan masa, halaman rujukan/keluar, dan jumlah klik untuk menganalisis trend dan mentadbir laman web.
+          </p>
+          <h2 class="text-base font-bold text-slate-900 pt-2">2. Kuki Google AdSense &amp; Rakan Iklan Pihak Ketiga</h2>
+          <p>
+            Google, sebagai vendor pihak ketiga, menggunakan kuki (termasuk kuki DART) untuk menyiarkan iklan kepada pengunjung berdasarkan lawatan mereka ke laman web ini dan laman web lain di internet. Pengunjung boleh memilih untuk tidak menggunakan kuki pengiklanan diperibadikan dengan melayari halaman Tetapan Iklan Google (Google Ads Settings).
+          </p>
+          <h2 class="text-base font-bold text-slate-900 pt-2">3. Persetujuan</h2>
+          <p>
+            Dengan menggunakan laman web kami, anda dengan ini bersetuju dengan Dasar Privasi kami dan terma-termanya. Jika anda mempunyai sebarang pertanyaan, sila hubungi kami melalui halaman Hubungi Kami.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: DISCLAIMER -->
+    <section id="view-disclaimer" class="page-view hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 max-w-4xl mx-auto shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold mb-3">Maklumat Undang-Undang</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Penafian (Disclaimer)</h1>
+        <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+          <p>
+            Semua maklumat di laman web <strong>InfoBijak.my</strong> diterbitkan dengan niat baik dan untuk tujuan maklumat umum serta pendidikan sahaja. Kami tidak membuat sebarang jaminan tentang kesempurnaan, kebolehpercayaan, dan ketepatan maklumat ini.
+          </p>
+          <p>
+            Sebarang tindakan yang anda ambil berdasarkan maklumat yang terdapat di laman web ini adalah atas risiko anda sendiri. InfoBijak.my tidak akan bertanggungjawab ke atas sebarang kerugian atau kerosakan berkaitan penggunaan laman web kami.
+          </p>
+          <p>
+            Artikel berkaitan kewangan atau pelaburan bukanlah nasihat kewangan rasmi. Sila rujuk penasihat kewangan berlesen sebelum membuat keputusan pelaburan.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: CONTACT US -->
+    <section id="view-contact" class="page-view hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 max-w-2xl mx-auto shadow-sm">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold mb-3">Sokongan &amp; Pertanyaan</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Hubungi Kami</h1>
+        <p class="text-sm text-slate-500 mb-6">Ada soalan, cadangan kerjasama, atau laporan isu? Hantar mesej kepada kami di bawah.</p>
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label for="contact-name" class="block text-xs font-semibold text-slate-700 mb-1">Nama Penuh</label>
+            <input id="contact-name" type="text" required placeholder="Contoh: Ahmad Razak" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="contact-email" class="block text-xs font-semibold text-slate-700 mb-1">Alamat E-mel</label>
+            <input id="contact-email" type="email" required placeholder="nama@contoh.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="contact-message" class="block text-xs font-semibold text-slate-700 mb-1">Mesej</label>
+            <textarea id="contact-message" rows="4" required placeholder="Tulis mesej anda di sini..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm rounded-lg transition cursor-pointer">
+            Hantar Mesej
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- AdSense Slot 4: Footer Banner -->
+  <div class="max-w-6xl w-full mx-auto px-4 pb-6">
+    <div class="rounded-xl border border-dashed border-slate-300 bg-white p-3 text-center">
+      <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Ruang Iklan (Footer Banner)</div>
+      <div id="ad-slot-footer" class="ad-placeholder min-h-[76px] rounded-lg flex flex-col items-center justify-center px-4 py-2 text-slate-500 text-xs">
+        <span class="font-medium text-slate-600">Slot Iklan AdSense #4 (Bawah)</span>
+        <span class="text-[11px] text-slate-400">Iklan responsif sebelum bahagian footer laman web.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 px-4 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <span class="font-bold text-white">InfoBijak.my</span> &copy; 2026. Hak Cipta Terpelihara.
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" data-nav="home" class="nav-trigger hover:text-white cursor-pointer">Utama</button>
+        <button type="button" data-nav="about" class="nav-trigger hover:text-white cursor-pointer">Tentang Kami</button>
+        <button type="button" data-nav="privacy" class="nav-trigger hover:text-white cursor-pointer">Dasar Privasi</button>
+        <button type="button" data-nav="disclaimer" class="nav-trigger hover:text-white cursor-pointer">Penafian</button>
+        <button type="button" data-nav="contact" class="nav-trigger hover:text-white cursor-pointer">Hubungi Kami</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: Tampal Kod AdSense -->
+  <div id="adsense-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Tampal Kod Google AdSense</h2>
+            <p class="text-xs text-slate-500">Masukkan skrip AdSense &amp; kod unit iklan anda di bawah</p>
+          </div>
+        </div>
+        <button id="btn-close-modal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-3.5 text-xs text-blue-900 leading-relaxed">
+          <strong>Cara Guna:</strong> Salin kod dari papan pemuka Google AdSense anda dan tampal ke dalam kotak yang berkenaan. Selepas siap, klik <strong>Simpan &amp; Muat Turun HTML</strong> untuk mendapatkan fail <code class="bg-blue-100 px-1 rounded">index.html</code> yang sedia dimuat naik ke Blogger, Netlify, Vercel, atau cPanel.
+        </div>
+
+        <div>
+          <label for="input-site-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Laman Web Anda</label>
+          <input id="input-site-name" type="text" value="InfoBijak.my" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div>
+          <label for="input-head-code" class="block text-xs font-bold text-slate-700 mb-1">
+            1. Kod Global AdSense (<code class="text-amber-700">&lt;head&gt;</code> / Auto Ads)
+          </label>
+          <textarea id="input-head-code" rows="3" placeholder='<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>' class="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="input-slot-header" class="block text-xs font-bold text-slate-700 mb-1">2. Unit Iklan #1 (Header Atas)</label>
+            <textarea id="input-slot-header" rows="3" placeholder='<ins class="adsbygoogle" ...></ins><script>...</script>' class="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div>
+            <label for="input-slot-sidebar" class="block text-xs font-bold text-slate-700 mb-1">3. Unit Iklan #2 (Sidebar 300x250)</label>
+            <textarea id="input-slot-sidebar" rows="3" placeholder='<ins class="adsbygoogle" ...></ins><script>...</script>' class="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div>
+            <label for="input-slot-inarticle" class="block text-xs font-bold text-slate-700 mb-1">4. Unit Iklan #3 (Dalam Artikel)</label>
+            <textarea id="input-slot-inarticle" rows="3" placeholder='<ins class="adsbygoogle" ...></ins><script>...</script>' class="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+          <div>
+            <label for="input-slot-footer" class="block text-xs font-bold text-slate-700 mb-1">5. Unit Iklan #4 (Footer Bawah)</label>
+            <textarea id="input-slot-footer" rows="3" placeholder='<ins class="adsbygoogle" ...></ins><script>...</script>' class="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
+        <button id="btn-fill-sample" type="button" class="px-3 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-200 rounded-lg transition cursor-pointer">
+          Isi Contoh Kod
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="btn-save-adsense" type="button" class="px-4 py-2 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition cursor-pointer">
+            Simpan Pratonton
+          </button>
+          <button id="btn-export-html" type="button" class="px-4 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Muat Turun index.html</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <script>
+    const ARTICLES = [
+      {
+        id: 'panduan-adsense-malaysia',
+        title: 'Panduan Lengkap Lulus Google AdSense Untuk Laman Web Baharu 2026',
+        category: 'Kewangan',
+        date: '14 Disember 2026',
+        readTime: '6 minit bacaan',
+        gradient: 'from-blue-600 to-indigo-700',
+        featured: true,
+        excerpt: 'Ketahui syarat wajib, struktur halaman penting seperti Dasar Privasi, dan strategi kandungan asli supaya permohonan Google AdSense anda diluluskan dengan cepat.',
+        part1: [
+          'Menjana pendapatan pasif melalui Google AdSense kekal menjadi antara cara paling popular bagi pemilik blog dan portal informasi di Malaysia. Namun, ramai pemohon baharu sering ditolak kerana laman web mereka belum memenuhi garis panduan kualiti Google.',
+          'Langkah pertama yang paling kritikal ialah memastikan laman web anda mempunyai halaman asas yang lengkap: Tentang Kami, Hubungi Kami, Penafian, dan Dasar Privasi yang menyatakan penggunaan kuki pengiklanan pihak ketiga.'
+        ],
+        part2: [
+          'Selain struktur laman, kualiti kandungan memainkan peranan utama. Pastikan anda menerbitkan sekurang-kurangnya 10 hingga 15 artikel asli yang panjangnya melebihi 600 patah perkataan dan benar-benar membantu pembaca menyelesaikan masalah mereka.',
+          'Akhir sekali, gunakan reka bentuk yang kemas, pantas dimuatkan di telefon pintar, dan mempunyai navigasi yang jelas sebelum menghantar permohonan di papan pemuka AdSense.'
+        ]
+      },
+      {
+        id: 'ai-produktiviti-harian',
+        title: '5 Cara Praktikal Menggunakan AI Untuk Meningkatkan Produktiviti Kerja',
+        category: 'Teknologi & AI',
+        date: '12 Disember 2026',
+        readTime: '5 minit bacaan',
+        gradient: 'from-emerald-600 to-teal-700',
+        featured: false,
+        excerpt: 'Bagaimana alat kecerdasan buatan membantu guru, usahawan, dan pekerja pejabat menjimatkan masa sehingga 5 jam seminggu.',
+        part1: [
+          'Kecerdasan buatan (AI) kini bukan lagi teknologi eksklusif untuk pengaturcara. Dengan penggunaan arahan (prompt) yang tepat, AI boleh bertindak sebagai pembantu peribadi untuk merangka e-mel, meringkaskan laporan panjang, dan menyusun jadual kerja.',
+          'Salah satu kegunaan paling berkesan ialah menjana draf awal kertas kerja atau minit mesyuarat daripada nota ringkas, membolehkan anda fokus kepada semakan dan keputusan strategik.'
+        ],
+        part2: [
+          'Bagi pencipta kandungan dan pendidik, AI juga membantu mencadangkan rangka artikel, menyemak tatabahasa, serta menghasilkan idea visual yang menarik.',
+          'Kunci utama adalah sentiasa menyemak semula fakta yang dijana oleh AI dan menambah sentuhan pengalaman peribadi anda supaya hasil akhir kekal autentik.'
+        ]
+      },
+      {
+        id: 'simpanan-kecemasan',
+        title: 'Strategi Membina Tabung Kecemasan 6 Bulan Gaji Secara Konsisten',
+        category: 'Kewangan',
+        date: '10 Disember 2026',
+        readTime: '4 minit bacaan',
+        gradient: 'from-amber-500 to-orange-600',
+        featured: false,
+        excerpt: 'Mulakan dengan langkah kecil melalui kaedah potongan automatik setiap awal bulan tanpa membebankan perbelanjaan harian.',
+        part1: [
+          'Tabung kecemasan ialah benteng pertama kewangan peribadi apabila berdepan situasi luar jangka seperti kerosakan kenderaan, kos rawatan, atau kehilangan pekerjaan.',
+          'Pakar kewangan menyarankan simpanan berjumlah tiga hingga enam bulan perbelanjaan asas disimpan di dalam akaun yang mudah dicairkan tetapi berasingan daripada akaun perbelanjaan harian.'
+        ],
+        part2: [
+          'Jika sasaran enam bulan terasa terlalu besar, mulakan dengan matlamat RM1,000 pertama dalam tempoh tiga bulan. Gunakan konsep "bayar diri sendiri dahulu" sebaik sahaja gaji masuk.',
+          'Konsistensi walaupun dengan jumlah RM100 sebulan jauh lebih berkesan daripada menunggu ada lebihan wang di hujung bulan.'
+        ]
+      },
+      {
+        id: 'pembelajaran-digital-sekolah',
+        title: 'Transformasi Bilik Darjah Digital: Alat Percuma Untuk Pendidik',
+        category: 'Pendidikan',
+        date: '8 Disember 2026',
+        readTime: '5 minit bacaan',
+        gradient: 'from-violet-600 to-purple-700',
+        featured: false,
+        excerpt: 'Senarai aplikasi percuma yang memudahkan pengurusan tugasan murid, kuiz interaktif, dan komunikasi bersama ibu bapa.',
+        part1: [
+          'Pendigitalan pendidikan membolehkan guru mengurangkan beban kerja pentadbiran berulang seperti pengiraan markah dan pengurusan borang kehadiran.',
+          'Platform awan membolehkan bahan pengajaran dikongsi serta-merta dan diakses oleh murid dari rumah menggunakan telefon pintar atau komputer riba.'
+        ],
+        part2: [
+          'Penggunaan kuiz interaktif secara langsung di dalam kelas juga terbukti meningkatkan penglibatan murid berbanding kaedah tradisional semata-mata.',
+          'Mulakan dengan satu alat mudah dahulu, kuasainya bersama rakan sejawat, dan kembangkan secara berperingkat mengikut kesesuaian sekolah.'
+        ]
+      },
+      {
+        id: 'teknik-pomodoro-fokus',
+        title: 'Teknik Pomodoro: Rahsia Kekal Fokus Tanpa Cepat Penat Di Hadapan Skrin',
+        category: 'Produktiviti',
+        date: '5 Disember 2026',
+        readTime: '3 minit bacaan',
+        gradient: 'from-rose-500 to-pink-600',
+        featured: false,
+        excerpt: 'Bekerja dalam blok masa 25 minit diikuti rehat 5 minit mampu menggandakan kecekapan minda anda sepanjang hari.',
+        part1: [
+          'Ramai pekerja mengalami keletihan mental kerana bekerja berterusan tanpa rehat atau sering terganggu oleh notifikasi telefon pintar.',
+          'Teknik Pomodoro membahagikan masa kerja kepada sesi fokus selama 25 minit yang dipisahkan oleh rehat ringkas selama 5 minit.'
+        ],
+        part2: [
+          'Selepas empat kitaran Pomodoro, ambil rehat yang lebih panjang antara 15 hingga 30 minit untuk menyegarkan semula mata dan minda.',
+          'Kaedah ini melatih otak untuk menghormati masa fokus dan menjadikan tugasan besar terasa lebih ringan untuk diselesaikan.'
+        ]
+      }
+    ];
+
+    let state = {
+      view: 'home',
+      category: 'Semua',
+      search: '',
+      activeArticleId: null,
+      adsense: {
+        siteName: 'InfoBijak.my',
+        headCode: '',
+        slotHeader: '',
+        slotSidebar: '',
+        slotInArticle: '',
+        slotFooter: ''
+      }
+    };
+
+    const STORAGE_KEY = 'infobijak_adsense_config_v1';
+
+    function loadSavedAdSense() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.adsense = { ...state.adsense, ...parsed };
+        }
+      } catch (e) {}
+    }
+
+    function saveAdSense() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.adsense));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3200);
+    }
+
+    function switchView(viewName, articleId = null) {
+      state.view = viewName;
+      if (articleId) state.activeArticleId = articleId;
+
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const active = btn.dataset.nav === viewName || (viewName === 'article' && btn.dataset.nav === 'home');
+        if (active) {
+          btn.classList.add('text-blue-600', 'bg-blue-50', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'font-medium');
+        } else {
+          btn.classList.remove('text-blue-600', 'bg-blue-50', 'font-semibold');
+          btn.classList.add('text-slate-600', 'font-medium');
+        }
+      });
+
+      document.getElementById('mobile-menu').classList.add('hidden');
+      if (viewName === 'article' && state.activeArticleId) {
+        renderArticleReader(state.activeArticleId);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHome() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = ARTICLES.filter(a => {
+        const catOk = state.category === 'Semua' || a.category === state.category;
+        const searchOk = !q || a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q) || a.category.toLowerCase().includes(q);
+        return catOk && searchOk;
+      });
+
+      const featured = filtered.find(a => a.featured) || filtered[0];
+      const featuredEl = document.getElementById('featured-container');
+
+      if (featured && !q && state.category === 'Semua') {
+        featuredEl.innerHTML = `
+          <div data-article="${featured.id}" class="article-card group cursor-pointer rounded-2xl bg-gradient-to-br ${featured.gradient} text-white p-6 sm:p-8 shadow-md hover:shadow-lg transition">
+            <div class="flex items-center gap-2 text-xs font-semibold text-white/85 mb-3">
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-xs">Pilihan Editor</span>
+              <span>&bull;</span>
+              <span>${featured.category}</span>
+              <span>&bull;</span>
+              <span>${featured.readTime}</span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold leading-snug mb-3 group-hover:underline">${featured.title}</h1>
+            <p class="text-sm text-white/90 leading-relaxed mb-5 max-w-2xl">${featured.excerpt}</p>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold bg-white text-slate-900 px-4 py-2 rounded-lg">
+              Baca Artikel Penuh &rarr;
+            </span>
+          </div>
+        `;
+      } else {
+        featuredEl.innerHTML = '';
+      }
+
+      const listItems = (featured && !q && state.category === 'Semua')
+        ? filtered.filter(a => a.id !== featured.id)
+        : filtered;
+
+      const gridEl = document.getElementById('articles-grid');
+      const emptyEl = document.getElementById('empty-search');
+      document.getElementById('article-count').textContent = `${filtered.length} artikel`;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        gridEl.innerHTML = listItems.map(a => `
+          <article data-article="${a.id}" class="article-card group cursor-pointer bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition flex flex-col">
+            <div class="h-32 bg-gradient-to-br ${a.gradient} p-4 flex flex-col justify-between text-white">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold">${a.category}</span>
+              <span class="text-[11px] text-white/80">${a.date}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 group-hover:text-blue-600 transition">${a.title}</h3>
+              <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">${a.excerpt}</p>
+              <div class="flex items-center justify-between text-xs font-semibold text-blue-600 pt-3 border-t border-slate-100">
+                <span>${a.readTime}</span>
+                <span>Baca &rarr;</span>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // Popular list
+      const popEl = document.getElementById('popular-list');
+      popEl.innerHTML = ARTICLES.slice(0, 4).map((a, idx) => `
+        <li>
+          <button type="button" data-article="${a.id}" class="article-card text-left w-full flex items-start gap-3 group cursor-pointer">
+            <span class="w-6 h-6 rounded-md bg-slate-100 text-slate-500 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">${idx + 1}</span>
+            <div>
+              <div class="text-xs font-semibold text-slate-800 group-hover:text-blue-600 leading-snug">${a.title}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5">${a.category}</div>
+            </div>
+          </button>
+        </li>
+      `).join('');
+
+      document.querySelectorAll('.article-card').forEach(el => {
+        el.addEventListener('click', () => {
+          switchView('article', el.dataset.article);
+        });
+      });
+    }
+
+    function renderArticleReader(articleId) {
+      const art = ARTICLES.find(a => a.id === articleId);
+      if (!art) return;
+
+      document.getElementById('article-reader-meta').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-semibold">${art.category}</span>
+        <span>&bull;</span>
+        <span>${art.date}</span>
+        <span>&bull;</span>
+        <span>${art.readTime}</span>
+      `;
+      document.getElementById('article-reader-title').textContent = art.title;
+
+      const banner = document.getElementById('article-reader-banner');
+      banner.className = `h-44 sm:h-56 rounded-xl mb-6 bg-gradient-to-br ${art.gradient} flex items-end p-6 text-white`;
+      banner.innerHTML = `<p class="text-sm sm:text-base font-medium text-white/95 max-w-xl">${art.excerpt}</p>`;
+
+      document.getElementById('article-reader-body-1').innerHTML = art.part1.map(p => `<p>${p}</p>`).join('');
+      document.getElementById('article-reader-body-2').innerHTML = art.part2.map(p => `<p>${p}</p>`).join('');
+
+      const related = ARTICLES.filter(a => a.id !== art.id).slice(0, 3);
+      document.getElementById('related-articles').innerHTML = related.map(r => `
+        <button type="button" data-article="${r.id}" class="related-card text-left w-full p-3 rounded-xl border border-slate-100 hover:border-blue-200 hover:bg-blue-50/40 transition cursor-pointer">
+          <div class="text-[11px] font-semibold text-blue-600 mb-1">${r.category}</div>
+          <div class="text-xs font-bold text-slate-800 leading-snug">${r.title}</div>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.related-card').forEach(btn => {
+        btn.addEventListener('click', () => switchView('article', btn.dataset.article));
+      });
+    }
+
+    function updateAdSlotsPreview() {
+      const { headCode, slotHeader, slotSidebar, slotInArticle, slotFooter } = state.adsense;
+      const count = [headCode, slotHeader, slotSidebar, slotInArticle, slotFooter].filter(v => v.trim().length > 0).length;
+
+      const badge = document.getElementById('adsense-badge');
+      if (count === 0) {
+        badge.textContent = 'Belum Diisi';
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-700 text-slate-300';
+      } else {
+        badge.textContent = `${count}/5 Kod Diisi`;
+        badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+      }
+
+      const renderSlotStatus = (elId, code, label, defaultSub) => {
+        const el = document.getElementById(elId);
+        if (!el) return;
+        if (code.trim()) {
+          el.className = 'min-h-[76px] rounded-lg bg-emerald-50 border border-emerald-200 flex flex-col items-center justify-center px-4 py-3 text-emerald-800 text-xs';
+          el.innerHTML = `
+            <span class="font-bold flex items-center gap-1.5">Kod AdSense Aktif (${label})</span>
+            <span class="text-[11px] text-emerald-700 mt-0.5">Iklan sebenar Google AdSense akan dipaparkan selepas dimuat naik ke domain anda.</span>
+          `;
+        } else {
+          el.className = 'ad-placeholder min-h-[76px] rounded-lg flex flex-col items-center justify-center px-4 py-2 text-slate-500 text-xs';
+          el.innerHTML = `<span class="font-medium text-slate-600">${label}</span><span class="text-[11px] text-slate-400">${defaultSub}</span>`;
+        }
+      };
+
+      renderSlotStatus('ad-slot-header', slotHeader, 'Slot Iklan AdSense #1 (Atas)', 'Klik "Tampal Kod AdSense" di atas untuk masukkan kod unit iklan anda.');
+      renderSlotStatus('ad-slot-sidebar', slotSidebar, 'Slot Iklan AdSense #2 (Sidebar)', 'Saiz disyorkan: 300x250 atau Responsif');
+      renderSlotStatus('ad-slot-inarticle', slotInArticle, 'Slot Iklan AdSense #3 (Tengah Artikel)', 'Kadar klik (CTR) tertinggi untuk pembaca artikel.');
+      renderSlotStatus('ad-slot-footer', slotFooter, 'Slot Iklan AdSense #4 (Bawah)', 'Iklan responsif sebelum bahagian footer laman web.');
+    }
+
+    function openAdSenseModal() {
+      document.getElementById('input-site-name').value = state.adsense.siteName || 'InfoBijak.my';
+      document.getElementById('input-head-code').value = state.adsense.headCode || '';
+      document.getElementById('input-slot-header').value = state.adsense.slotHeader || '';
+      document.getElementById('input-slot-sidebar').value = state.adsense.slotSidebar || '';
+      document.getElementById('input-slot-inarticle').value = state.adsense.slotInArticle || '';
+      document.getElementById('input-slot-footer').value = state.adsense.slotFooter || '';
+      document.getElementById('adsense-modal').classList.remove('hidden');
+    }
+
+    function closeAdSenseModal() {
+      document.getElementById('adsense-modal').classList.add('hidden');
+    }
+
+    function collectModalInputs() {
+      state.adsense.siteName = document.getElementById('input-site-name').value.trim() || 'InfoBijak.my';
+      state.adsense.headCode = document.getElementById('input-head-code').value.trim();
+      state.adsense.slotHeader = document.getElementById('input-slot-header').value.trim();
+      state.adsense.slotSidebar = document.getElementById('input-slot-sidebar').value.trim();
+      state.adsense.slotInArticle = document.getElementById('input-slot-inarticle').value.trim();
+      state.adsense.slotFooter = document.getElementById('input-slot-footer').value.trim();
+      saveAdSense();
+      updateAdSlotsPreview();
+    }
+
+    function exportCleanHtml() {
+      collectModalInputs();
+      const clone = document.documentElement.cloneNode(true);
+
+      // Remove builder/editor UI from exported production HTML
+      const topBar = clone.querySelector('.bg-slate-900.text-slate-200');
+      if (topBar) topBar.remove();
+      const modal = clone.querySelector('#adsense-modal');
+      if (modal) modal.remove();
+      const statusCard = clone.querySelector('#btn-sidebar-adsense')?.closest('div');
+      if (statusCard) statusCard.remove();
+
+      // Inject head AdSense script
+      const head = clone.querySelector('head');
+      if (head && state.adsense.headCode) {
+        const marker = document.createComment(' Google AdSense Global Code ');
+        head.appendChild(marker);
+        const temp = document.createElement('div');
+        temp.innerHTML = state.adsense.headCode;
+        Array.from(temp.childNodes).forEach(n => head.appendChild(n.cloneNode(true)));
+      }
+
+      // Inject ad slots
+      const injectSlot = (id, code) => {
+        const el = clone.querySelector(`#${id}`);
+        if (el && code) {
+          el.className = 'w-full flex justify-center items-center';
+          el.innerHTML = code;
+        }
+      };
+      injectSlot('ad-slot-header', state.adsense.slotHeader);
+      injectSlot('ad-slot-sidebar', state.adsense.slotSidebar);
+      injectSlot('ad-slot-inarticle', state.adsense.slotInArticle);
+      injectSlot('ad-slot-footer', state.adsense.slotFooter);
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Fail index.html siap dengan kod AdSense berjaya dimuat turun!');
+    }
+
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedAdSense();
+      renderHome();
+      updateAdSlotsPreview();
+      if (window.lucide) lucide.createIcons();
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.nav));
+      });
+
+      document.getElementById('btn-mobile-menu').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+      });
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          document.querySelectorAll('.cat-btn').forEach(b => {
+            if (b === btn) {
+              b.className = 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-sm cursor-pointer transition';
+            } else {
+              b.className = 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition';
+            }
+          });
+          renderHome();
+        });
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderHome();
+      });
+
+      document.getElementById('btn-back-home').addEventListener('click', () => switchView('home'));
+      document.getElementById('btn-open-adsense').addEventListener('click', openAdSenseModal);
+      document.getElementById('btn-sidebar-adsense').addEventListener('click', openAdSenseModal);
+      document.getElementById('btn-close-modal').addEventListener('click', closeAdSenseModal);
+      document.getElementById('btn-download-top').addEventListener('click', exportCleanHtml);
+      document.getElementById('btn-export-html').addEventListener('click', exportCleanHtml);
+
+      document.getElementById('btn-save-adsense').addEventListener('click', () => {
+        collectModalInputs();
+        closeAdSenseModal();
+        showToast('Kod AdSense disimpan! Pratonton slot iklan telah dikemas kini.');
+      });
+
+      document.getElementById('btn-fill-sample').addEventListener('click', () => {
+        document.getElementById('input-head-code').value = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1234567890123456" crossorigin="anonymous"><\/script>';
+        document.getElementById('input-slot-header').value = '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1234567890123456" data-ad-slot="1111111111" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
+        document.getElementById('input-slot-sidebar').value = '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1234567890123456" data-ad-slot="2222222222" data-ad-format="rectangle"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
+        document.getElementById('input-slot-inarticle').value = '<ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-1234567890123456" data-ad-slot="3333333333"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
+        document.getElementById('input-slot-footer').value = '<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1234567890123456" data-ad-slot="4444444444" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});<\/script>';
+        showToast('Contoh kod AdSense diisi. Gantikan nombor ca-pub dengan ID anda sendiri.');
+      });
+
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('Terima kasih! Mesej anda telah direkodkan.');
+      });
+    });
+  </script>
+</body>
+</html>
